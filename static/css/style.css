@@ -1,0 +1,45 @@
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0 auto;
+  max-width: 960px;
+  padding: 24px;
+  color: #1a1a1a;
+}
+
+.banner-warning {
+  background: #fff3cd;
+  border: 1px solid #ffe69c;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #fff;
+}
+
+.badge-completo { background: #22863a; }
+.badge-em_andamento { background: #b08800; }
+.badge-atrasado { background: #cb2431; }
+
+.post-list {
+  margin: 4px 0 12px 0;
+  padding-left: 16px;
+  font-size: 14px;
+  color: #444;
+}

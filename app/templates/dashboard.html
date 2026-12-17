@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <title>Creators DDC</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Creators DDC</h1>
+    {% if not settings.instagram_configured %}
+      <div class="banner-warning">
+        IG_USER_ID / IG_TOKEN nao configurados. Sincronizacao automatica e manual desabilitadas.
+      </div>
+    {% endif %}
+  </header>
+
+  <section class="month-pills">
+    {% for offset in range(-2, 1) %}
+      {% set m = month_ref %}
+    {% endfor %}
+    <form method="get" action="/">
+      <label>Mes: <input type="month" name="month" value="{{ month_ref }}" onchange="this.form.submit()" /></label>
+    </form>
+  </section>
+
+  <section>
+    <form method="post" action="/sync">
+      <button type="submit" {% if not settings.instagram_configured %}disabled{% endif %}>
+        Sincronizar agora
+      </button>
+    </form>
+  </section>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Criadora</th>
+        <th>@usuario</th>
+        <th>Meta</th>
+        <th>Posts no mes</th>
+        <th>Status</th>
+        <th>Ativo</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in summary %}
+      <tr>
+        <td>{{ row.creator.name }}</td>
+        <td>@{{ row.creator.instagram_username }}</td>
+        <td>{{ row.creator.goal_per_month }}</td>
+        <td>{{ row.count }}</td>
+        <td><span class="badge badge-{{ row.status }}">{{ row.status }}</span></td>
+        <td>
+          <form method="post" action="/creators/{{ row.creator.id }}/toggle">
+            <button type="submit">{{ "desativar" if row.creator.active else "ativar" }}</button>
+          </form>
+        </td>
+        <td>
+          <form method="post" action="/creators/{{ row.creator.id }}/delete">
+            <button type="submit">remover</button>
+          </form>
+        </td>
+      </tr>
+      {% if row.posts %}
+      <tr>
+        <td colspan="7">
+          <ul class="post-list">
+            {% for post in row.posts %}
+            <li>
+              {{ post.posted_at.strftime("%d/%m/%Y") }} —
+              {{ post.like_count }} curtidas, {{ post.comments_count }} comentarios —
+              <a href="{{ post.permalink }}" target="_blank">ver post</a>
+            </li>
+            {% endfor %}
+          </ul>
+        </td>
+      </tr>
+      {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <section>
+    <h2>Cadastrar criadora</h2>
+    <form method="post" action="/creators">
+      <label>Nome <input type="text" name="name" required /></label>
+      <label>@usuario <input type="text" name="instagram_username" required /></label>
+      <label>Meta/mes <input type="number" name="goal_per_month" min="1" /></label>
+      <button type="submit">Cadastrar</button>
+    </form>
+  </section>
+</body>
+</html>

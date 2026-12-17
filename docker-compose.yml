@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - AUTH_USER=${AUTH_USER:-admin}
+      - AUTH_PASS=${AUTH_PASS:-change-me}
+      - IG_USER_ID=${IG_USER_ID:-}
+      - IG_TOKEN=${IG_TOKEN:-}
+      - GRAPH_VERSION=${GRAPH_VERSION:-v23.0}
+      - TRACK_MENTIONS=${TRACK_MENTIONS:-ddc.fisioativa}
+      - TRACK_HASHTAGS=${TRACK_HASHTAGS:-ddcclinic}
+      - SYNC_MINUTES=${SYNC_MINUTES:-30}
+      - TZ_NAME=${TZ_NAME:-America/Sao_Paulo}
+      - DEFAULT_GOAL_PER_MONTH=${DEFAULT_GOAL_PER_MONTH:-3}
+      - DATA_DIR=/data
+    volumes:
+      - ./data:/data
